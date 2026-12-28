@@ -1,0 +1,22 @@
+= IALA test guideline
+:doctype: guideline
+:series: G
+:docnumber: 1199
+:docidentifier: G1199
+:edition: 1.0
+:revdate: 2025-01-01
+:copyright-year: 2025
+:language: en
+:published-date: 2026-06
+:mn-document-class: iala
+:local-cache-only:
+:urn: urn:mrn:iala:pub:g1199:ed1.0
+
+== Introduction
+
+This document is a minimal IALA guideline used to verify that the `iala`
+document class compiles through the standalone `metanorma-iala` gem.
+
+== Scope
+
+This document specifies nothing; it exists only as a compilation fixture.
