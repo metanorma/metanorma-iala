@@ -1,0 +1,6 @@
+Gemfile.lock
+*.gem
+.bundle/
+_site/
+build/
+.tmp/

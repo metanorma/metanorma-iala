@@ -1,0 +1,48 @@
+= Metanorma flavor for IALA
+
+== Purpose
+
+This document provides basic configuration information for International
+Organization for Marine Aids to Navigation (IALA) authors using Metanorma.
+
+This repository is managed collectively by IALA and Ribose.
+
+== About IALA
+
+The International Organization for Marine Aids to Navigation (IALA) is an
+intergovernmental organization that develops and publishes international
+standards and recommendations for marine aids to navigation. Its publications
+include Standards, Recommendations, Guidelines, Model Courses, Resolutions,
+Manuals and Advice.
+
+== Implementation details
+
+The `iala` document class of Metanorma is implemented as a direct Metanorma
+flavor in the `metanorma-iala` gem, converting through the `iho` base flavor's
+pipeline. Its configuration and assets live in the gem's `data/iala` directory:
+`Metanorma::Iala::Processor` applies the configuration's attribute overrides
+and doctypes to the input header, declares the IALA fonts, and renders HTML
+through the IALA document model and theme; the `iala` flavor-table entry
+registers the document model and processor when the gem loads.
+
+The IALA flavor carries:
+
+* the IALA document configuration (`data/iala/config.yaml`) with the doctype
+  vocabulary (Standard, Recommendation, Guideline, Model Course, Resolution,
+  General Assembly Resolution, Manual, Advice, Report, Letter, Annex), publisher
+  attributes, palette, fonts and the `pubid-iala` bibdata URN generator;
+* the IALA PDF stylesheet (`iala.xsl`) and the HTML title page and stylesheet;
+* the IALA theme profile (`theme.yaml`) and cover/intro templates;
+* the IALA i18n dictionary (`i18n.yaml`) and copyright notice;
+* the IALA LADL label styles (default, guideline and standard families) and
+  IALA brand assets.
+
+== Usage
+
+[source,sh]
+----
+bundle exec metanorma compile -t iala document.adoc --agree-to-terms
+----
+
+The IALA sample documents and reference layouts are maintained in
+`metanorma/mn-samples-iala`.
