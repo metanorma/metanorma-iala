@@ -17,6 +17,18 @@ module Metanorma
 
           private
 
+          def publisher_logo_path
+            ::Metanorma::Iala::Configuration.publisher_logo_path
+          end
+
+          # IALA documents without a stated stage are published (the IALA
+          # metanorma.yml default_stage).
+          def normalized_stage
+            value = attr("status") || attr("docstage") || "published"
+            stage, abbr = Metanorma::Iho::M3Stages.normalize(value)
+            [stage, attr("docstage-abbrev") || abbr]
+          end
+
           def item_class
             ::Relaton::Iala::ItemData
           end
