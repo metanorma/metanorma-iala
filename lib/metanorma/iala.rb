@@ -16,7 +16,31 @@ module Metanorma
     # assets.
     DATA_DIR = File.expand_path("../../data/iala", __dir__)
 
+    # The label-style profiles in the gem's library path: the default
+    # profile Metanorma::Html::LabelProfile.path_for("iala") resolves,
+    # and the two S-doctype family variants. data/iala carries copies of
+    # all three for the data package.
+    LABEL_STYLE_DIR = File.expand_path("iala", __dir__)
+
+    LABEL_STYLE_FILES = {
+      default: "label_style.lml",
+      standard: "iala_standard_label_style.lml",
+      guideline: "iala_guideline_label_style.lml",
+    }.freeze
+
     class << self
+      # The path of the IALA label-style profile for a family: :default
+      # (the flavor's default profile), :standard (the S-doctype family)
+      # or :guideline (the G-doctype family), read from the gem's
+      # library path.
+      def label_style_path(family = :default)
+        file = LABEL_STYLE_FILES.fetch(family.to_sym) do
+          raise ArgumentError,
+                "unknown IALA label style family: #{family.inspect}"
+        end
+        File.join(LABEL_STYLE_DIR, file)
+      end
+
       # Register the gem-owned processor and direct flavor entry (in
       # Metanorma::Iala::Document) and the data directory as the IALA
       # HTML theme home. Called at gem load; idempotent.
