@@ -57,5 +57,7 @@ module Metanorma
   end
 end
 
-Metanorma::Taste::UrnGenerator.register("pubid-iala",
-                                        Metanorma::Taste::UrnGenerators::PubidIala)
+Metanorma::Taste::UrnGenerator.register(
+  "pubid-iala",
+  Metanorma::Taste::UrnGenerators::PubidIala,
+)
