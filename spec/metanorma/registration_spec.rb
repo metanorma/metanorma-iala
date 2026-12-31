@@ -90,7 +90,8 @@ RSpec.describe Metanorma::Iala do
     end
 
     it "keeps the converter backend on the iho pipeline" do
-      expect(processor.converter_backend).to eq(:iho)
+      expect(Metanorma::Core::FlavorLoader.converter_backend(:iala))
+        .to eq(:iho)
     end
   end
 
