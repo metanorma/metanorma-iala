@@ -14,7 +14,7 @@ module Metanorma
       def initialize # rubocop:disable Lint/MissingSuper
         @short = :iala
         @input_format = :asciidoc
-        @asciidoctor_backend = :iho
+        @converter_backend = :iho
       end
 
       def version

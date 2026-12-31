@@ -6,6 +6,7 @@ require "metanorma-iho"
 module Metanorma
   module Iala
     module Document
+      autoload :Builder, "#{__dir__}/document/builder"
       autoload :Root, "#{__dir__}/document/root"
     end
   end

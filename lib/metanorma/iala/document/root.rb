@@ -2,6 +2,7 @@
 
 require "metanorma/standoc"
 require "metanorma-iho"
+require "relaton/iala"
 
 module Metanorma
   module Iala
@@ -13,8 +14,7 @@ module Metanorma
       class Root < Lutaml::Model::Serializable
         include Metanorma::Standoc::Document::RootAttributes
 
-        attribute :bibdata,
-                  Metanorma::Iho::Document::Metadata::IhoBibliographicItem
+        attribute :bibdata, ::Relaton::Iala::Bibdata
         attribute :preface,
                   Metanorma::Standoc::Document::Sections::Preface
         attribute :sections,

@@ -89,8 +89,8 @@ RSpec.describe Metanorma::Iala do
       expect(File.file?(configuration.publisher_logo_path)).to be(true)
     end
 
-    it "keeps the Asciidoctor backend on the iho pipeline" do
-      expect(Metanorma::Core::FlavorLoader.asciidoctor_backend(:iala))
+    it "keeps the converter backend on the iho pipeline" do
+      expect(Metanorma::Core::FlavorLoader.converter_backend(:iala))
         .to eq(:iho)
     end
   end
