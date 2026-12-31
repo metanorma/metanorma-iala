@@ -59,6 +59,12 @@
     color: #8FC1EA;
   }
 
+  /* Header cells and code blocks have dark fills even inside light examples.
+     Match the box rule's specificity so the inner background wins. */
+  :root[data-theme] :is(th, .sourcecode pre) a[href] {
+    color: #ffffff;
+  }
+
   :root[data-theme="dark"] .title-section.iala-cover a,
   :root[data-theme="oled"] .title-section.iala-cover a {
     color: #00558C;

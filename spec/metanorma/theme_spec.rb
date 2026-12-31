@@ -8,6 +8,7 @@ require "tmpdir"
 RSpec.describe "IALA HTML theme" do
   let(:html) { render_html }
   let(:css) { File.read(File.join(Metanorma::Iala::DATA_DIR, "custom.css")) }
+  let(:dark_surface_links) { ":root[data-theme] :is(th, .sourcecode pre) a[href]" }
 
   it "shortens the header name and keeps the full name on the cover" do
     expect(html[%r{<div class="header-doc-id">.*?</div>}m])
@@ -60,6 +61,29 @@ RSpec.describe "IALA HTML theme" do
     %w[#FEDB00 #DADFF6 #FFCCCC].each do |fill|
       expect(contrast(link, fill)).to be >= 4.5
     end
+  end
+
+  it "keeps table header links readable inside a dark theme example" do
+    link = color(dark_surface_links, "color")
+    box = ':root[data-theme="dark"] ' \
+          ":is(.note-block, .example, .admonition) a:not(.skip-nav)"
+
+    expect(css.index(dark_surface_links)).to be > css.index(box)
+    expect(contrast(link, "#1e2450")).to be >= 4.5
+  end
+
+  it "keeps column and row header links readable in light and sepia" do
+    link = color(dark_surface_links, "color")
+
+    expect(contrast(link, "#00558C")).to be >= 4.5
+    expect(contrast(link, "#6b4423")).to be >= 4.5
+  end
+
+  it "keeps source code callout links readable in light and sepia" do
+    link = color(dark_surface_links, "color")
+
+    expect(contrast(link, "#151528")).to be >= 4.5
+    expect(contrast(link, "#2a1e10")).to be >= 4.5
   end
 
   it "keeps the current search match readable" do
