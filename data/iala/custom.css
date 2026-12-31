@@ -42,34 +42,42 @@
 
 /* On screen only: print keeps the reader's black links on white paper. */
 @media screen {
-  /* Not the skip link or the active index letter, which are white on blue. */
-  :root[data-theme="dark"] a:not(.skip-nav, .active),
-  :root[data-theme="oled"] a:not(.skip-nav, .active) {
-    color: #8FC1EA;
+  /* Each painted background supplies the link colour for its descendants.
+     Tables can contain examples, and examples can contain tables. */
+  :root {
+    --iala-page-link: var(--mn-primary);
   }
 
-  /* These boxes keep their light fills, so their links stay dark. */
-  :root[data-theme="dark"] :is(.note-block, .example, .admonition) a:not(.skip-nav),
-  :root[data-theme="oled"] .admonition a:not(.skip-nav) {
-    color: #00446E;
+  :root:is([data-theme="dark"], [data-theme="oled"]) {
+    --iala-page-link: #8FC1EA;
   }
 
-  /* Even and hovered cells have dark fills inside light boxes. Table notes
-     have no fill, so their links follow the dark page. */
-  :root[data-theme="dark"] tr:is(:nth-child(even), :hover) td a[href],
-  :root[data-theme="dark"] .table-notes .note-block a:not(.skip-nav) {
-    color: #8FC1EA;
+  .table-caption, caption, .quote, tr:is(:nth-child(even), :hover) td,
+  [data-theme="oled"] :is(.note-block, .example) {
+    --iala-link: var(--iala-page-link);
   }
 
-  /* Header cells and code blocks have dark fills even inside light examples.
-     Match the box rule's specificity so the inner background wins. */
-  :root[data-theme] :is(th, .sourcecode pre) a[href] {
-    color: #ffffff;
+  .note-block, .example, .admonition {
+    --iala-link: #00446E;
   }
 
-  :root[data-theme="dark"] .title-section.iala-cover a,
-  :root[data-theme="oled"] .title-section.iala-cover a {
-    color: #00558C;
+  /* Table notes are transparent, including when the row is hovered. */
+  .table-notes .note-block {
+    --iala-link: inherit;
+  }
+
+  th, .sourcecode pre {
+    --iala-link: #ffffff;
+  }
+
+  .iala-cover {
+    --iala-link: var(--mn-primary);
+  }
+
+  /* The skip link and active index letter already use white on blue. */
+  :root .doc-content a[href]:not(.active),
+  :root:is([data-theme="dark"], [data-theme="oled"]) a:not(.skip-nav, .active) {
+    color: var(--iala-link, var(--iala-page-link));
   }
 }
 
@@ -98,4 +106,16 @@
   white-space: normal;
   overflow-wrap: anywhere;
   line-height: 1.25;
+}
+
+/* The reader hides the compact header on downward scroll and sets its
+   height to zero inline. Keep the number and search accessible on mobile. */
+@media screen and (max-width: 767px) {
+  .doc-header.header-hidden {
+    transform: none;
+  }
+
+  :root:has(.doc-header.header-hidden) {
+    --header-height: 40px !important;
+  }
 }
