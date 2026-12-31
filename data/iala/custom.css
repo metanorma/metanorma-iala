@@ -54,7 +54,9 @@
     color: #00446E;
   }
 
-  /* Table notes have no fill, so their links follow the dark page. */
+  /* Even and hovered cells have dark fills inside light boxes. Table notes
+     have no fill, so their links follow the dark page. */
+  :root[data-theme="dark"] tr:is(:nth-child(even), :hover) td a[href],
   :root[data-theme="dark"] .table-notes .note-block a:not(.skip-nav) {
     color: #8FC1EA;
   }

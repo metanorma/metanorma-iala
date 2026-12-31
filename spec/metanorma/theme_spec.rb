@@ -9,6 +9,17 @@ RSpec.describe "IALA HTML theme" do
   let(:html) { render_html }
   let(:css) { File.read(File.join(Metanorma::Iala::DATA_DIR, "custom.css")) }
   let(:dark_surface_links) { ":root[data-theme] :is(th, .sourcecode pre) a[href]" }
+  let(:dark_box_links) do
+    ':root[data-theme="dark"] ' \
+      ":is(.note-block, .example, .admonition) a:not(.skip-nav)"
+  end
+  let(:box_link_color) do
+    oled = ':root[data-theme="oled"] .admonition a:not(.skip-nav)'
+    color("#{dark_box_links},\n#{oled}", "color")
+  end
+  let(:table_note_links) do
+    ':root[data-theme="dark"] .table-notes .note-block a:not(.skip-nav)'
+  end
 
   it "shortens the header name and keeps the full name on the cover" do
     expect(html[%r{<div class="header-doc-id">.*?</div>}m])
@@ -33,8 +44,7 @@ RSpec.describe "IALA HTML theme" do
   end
 
   it "keeps table note links light on the dark page" do
-    link = color(':root[data-theme="dark"] .table-notes .note-block ' \
-                 "a:not(.skip-nav)", "color")
+    link = color(table_note_links, "color")
 
     expect(contrast(link, "#0f1118")).to be >= 4.5
   end
@@ -54,21 +64,26 @@ RSpec.describe "IALA HTML theme" do
   end
 
   it "keeps links in the light boxes dark on the dark page" do
-    link = color(':root[data-theme="dark"] ' \
-                 ":is(.note-block, .example, .admonition) a:not(.skip-nav),\n" \
-                 ':root[data-theme="oled"] .admonition a:not(.skip-nav)', "color")
-
     %w[#FEDB00 #DADFF6 #FFCCCC].each do |fill|
-      expect(contrast(link, fill)).to be >= 4.5
+      expect(contrast(box_link_color, fill)).to be >= 4.5
+    end
+  end
+
+  it "keeps links readable in even and hovered rows inside examples and notes" do
+    rows = ':root[data-theme="dark"] tr:is(:nth-child(even), :hover) td a[href]'
+    link = color("#{rows},\n#{table_note_links}", "color")
+
+    expect(css.index(rows)).to be > css.index(dark_box_links)
+    expect(contrast(link, "#1a1d2a")).to be >= 4.5
+    expect(contrast(link, "#1e2140")).to be >= 4.5
+    %w[#DADFF6 #FEDB00].each do |fill|
+      expect(contrast(box_link_color, fill)).to be >= 4.5
     end
   end
 
   it "keeps table header links readable inside a dark theme example" do
     link = color(dark_surface_links, "color")
-    box = ':root[data-theme="dark"] ' \
-          ":is(.note-block, .example, .admonition) a:not(.skip-nav)"
-
-    expect(css.index(dark_surface_links)).to be > css.index(box)
+    expect(css.index(dark_surface_links)).to be > css.index(dark_box_links)
     expect(contrast(link, "#1e2450")).to be >= 4.5
   end
 
