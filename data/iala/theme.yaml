@@ -9,7 +9,7 @@
 extends: iho
 publishers:
 - IALA
-publisher_name: International Organization for Marine Aids to Navigation
+publisher_name: IALA
 logos:
 - publisher: IALA
   use: cover

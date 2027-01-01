@@ -22,5 +22,100 @@
 
 .iala-cover .coverpage-organisation span {
   font-weight: 600;
+}
+
+/* The cover is white paper in every reader theme, for the blue logo, so
+   all of its text is IALA blue, over the inherited white and theme colours. */
+:root .title-section.iala-cover {
+  background: #ffffff;
+}
+
+/* Reading mode paints every cover in the primary colour with !important. */
+:root .reading-mode .title-section.iala-cover {
+  background: #ffffff !important;
+}
+
+:root .title-section.iala-cover :not(mark) {
   color: #00558C;
+  opacity: 1;
+}
+
+/* On screen only: print keeps the reader's black links on white paper. */
+@media screen {
+  /* Each painted background supplies the link colour for its descendants.
+     Tables can contain examples, and examples can contain tables. */
+  :root {
+    --iala-page-link: var(--mn-primary);
+  }
+
+  :root:is([data-theme="dark"], [data-theme="oled"]) {
+    --iala-page-link: #8FC1EA;
+  }
+
+  .table-caption, caption, .quote, tr:is(:nth-child(even), :hover) td,
+  [data-theme="oled"] :is(.note-block, .example) {
+    --iala-link: var(--iala-page-link);
+  }
+
+  .note-block, .example, .admonition {
+    --iala-link: #00446E;
+  }
+
+  /* Table notes are transparent, including when the row is hovered. */
+  .table-notes .note-block {
+    --iala-link: inherit;
+  }
+
+  th, .sourcecode pre {
+    --iala-link: #ffffff;
+  }
+
+  .iala-cover {
+    --iala-link: var(--mn-primary);
+  }
+
+  /* The skip link and active index letter already use white on blue. */
+  :root .doc-content a[href]:not(.active),
+  :root:is([data-theme="dark"], [data-theme="oled"]) a:not(.skip-nav, .active) {
+    color: var(--iala-link, var(--iala-page-link));
+  }
+}
+
+:root mark.search-match.search-current {
+  background: #00558C;
+  color: #ffffff;
+  box-shadow: 0 0 0 2px #FEDB00;
+}
+
+/* Header text at 4.5:1 or more on the header background of every theme. The
+   title is also on screen, dimmed, before the reader scrolls. */
+.doc-header .header-doc-id,
+.doc-header .header-doc-title {
+  opacity: 1;
+}
+
+:root[data-theme="sepia"] .doc-header {
+  background: #00558C;
+}
+
+/* A long document number wraps instead of pushing the header buttons off a
+   narrow screen. */
+.doc-header .header-doc-id {
+  flex-shrink: 1;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+}
+
+/* The reader hides the compact header on downward scroll and sets its
+   height to zero inline. Keep the number and search accessible on mobile. */
+@media screen and (max-width: 767px) {
+  .doc-header.header-hidden {
+    transform: none;
+  }
+
+  :root:has(.doc-header.header-hidden) {
+    --header-height: 40px !important;
+  }
 }
